@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeFlow | Smart GPA & CGPA Planner</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎓 GradeFlow
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="#">Home</a></li>
+
+            <li><a href="#gpa">GPA</a></li>
+
+            <li><a href="#cgpa">CGPA</a></li>
+
+            <li><a href="#predictor">Predictor</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <h1>
+                Plan Your Academic Journey
+            </h1>
+
+            <p>
+
+                Calculate your GPA, predict your CGPA,
+                and track your academic progress —
+                all in one beautiful dashboard.
+
+            </p>
+
+            <button>
+                Start Calculating
+            </button>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="hero-card">
+
+                <h2>Current CGPA</h2>
+
+                <h1>8.75</h1>
+
+                <p>Target: 9.20 🎯</p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ================= GPA CALCULATOR ================= -->
+
+<section id="gpa" class="calculator-section">
+
+    <h2>Semester GPA Calculator</h2>
+    <p>Add your subjects, credits and grades to calculate your GPA.</p>
+
+    <div class="input-row">
+
+        <input
+            type="text"
+            id="subject"
+            placeholder="Subject Name"
+        >
+
+        <input
+            type="number"
+            id="credits"
+            placeholder="Credits"
+            min="1"
+        >
+
+        <select id="grade">
+
+            <option value="">Select Grade</option>
+
+            <option value="10">O</option>
+            <option value="9">A+</option>
+            <option value="8">A</option>
+            <option value="7">B+</option>
+            <option value="6">B</option>
+            <option value="5">C</option>
+            <option value="0">F</option>
+
+        </select>
+
+        <button id="addSubjectBtn">
+            + Add
+        </button>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Subject</th>
+
+                <th>Credits</th>
+
+                <th>Grade</th>
+
+                <th>Points</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="subjectTable">
+
+        </tbody>
+
+    </table>
+
+    <button id="calculateBtn">
+
+        Calculate GPA
+
+    </button>
+
+    <div class="result-box">
+
+        <h3>
+
+            Semester GPA
+
+        </h3>
+
+        <h1 id="gpaResult">
+
+            0.00
+
+        </h1>
+
+    </div>
+
+</section>
+    <!-- ================= DASHBOARD STATS ================= -->
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h3>📘 Current GPA</h3>
+        <h2 id="currentGPA">0.00</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>🎓 Current CGPA</h3>
+        <h2 id="currentCGPA">0.00</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>📚 Total Credits</h3>
+        <h2 id="totalCredits">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>🎯 Target CGPA</h3>
+        <h2>9.00</h2>
+    </div>
+
+</section>
+    <script src="script.js"></script>
+
+</body>
+</html>
