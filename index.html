@@ -7,7 +7,9 @@
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -18,8 +20,8 @@
     <nav class="navbar">
 
         <div class="logo">
-            🎓 GradeFlow
-        </div>
+🎓 <span>GradeFlow</span>
+</div>
 
         <ul class="nav-links">
 
@@ -37,43 +39,94 @@
 
     <!-- ================= HERO ================= -->
 
-    <section class="hero">
+<div class="hero-left">
 
-        <div class="hero-left">
+    <h1>
+        Smart GPA & CGPA Planner
+    </h1>
 
-            <h1>
-                Plan Your Academic Journey
-            </h1>
+    <p>
+        Track your semester performance,
+        predict graduation CGPA,
+        and achieve your academic goals
+        with GradeFlow.
+    </p>
 
-            <p>
+    <button onclick="document.getElementById('gpa').scrollIntoView({behavior:'smooth'})">
+        Start Calculating
+    </button>
 
-                Calculate your GPA, predict your CGPA,
-                and track your academic progress —
-                all in one beautiful dashboard.
-
-            </p>
-
-            <button>
-                Start Calculating
-            </button>
-
-        </div>
+</div>
 
         <div class="hero-right">
 
             <div class="hero-card">
 
-                <h2>Current CGPA</h2>
+                <i class="fa-solid fa-chart-simple"></i>
 
-                <h1>8.75</h1>
+<h2>Academic Dashboard</h2>
 
-                <p>Target: 9.20 🎯</p>
+<h1 id="heroCGPA">
+
+0.00
+
+</h1>
+
+<p>
+
+Dream Big.
+Graduate Smart.
+
+</p>
 
             </div>
 
         </div>
 
     </section>
+    <section class="stats">
+
+    <div class="stat-card">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        <h3>Current GPA</h3>
+
+        <h2 id="currentGPA">0.00</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        <h3>Current CGPA</h3>
+
+        <h2 id="currentCGPA">0.00</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <i class="fa-solid fa-book-open"></i>
+
+        <h3>Total Credits</h3>
+
+        <h2 id="totalCredits">0</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <i class="fa-solid fa-bullseye"></i>
+
+        <h3>Target CGPA</h3>
+
+        <h2>9.00</h2>
+
+    </div>
+
+</section>
     <!-- ================= GPA CALCULATOR ================= -->
 
 <section id="gpa" class="calculator-section">
@@ -164,32 +217,138 @@
     </div>
 
 </section>
-    <!-- ================= DASHBOARD STATS ================= -->
 
-<section class="stats">
+<!-- ================= CGPA CALCULATOR ================= -->
 
-    <div class="stat-card">
-        <h3>📘 Current GPA</h3>
-        <h2 id="currentGPA">0.00</h2>
+<section id="cgpa" class="calculator-section">
+
+    <h2>Running CGPA Calculator</h2>
+    <p>Add semester GPAs to calculate your cumulative CGPA.</p>
+
+    <div class="input-row">
+
+        <input
+            type="number"
+            id="semesterGPA"
+            placeholder="Semester GPA"
+            step="0.01"
+            min="0"
+            max="10"
+        >
+
+        <button id="addSemesterBtn">
+            + Add Semester
+        </button>
+
     </div>
 
-    <div class="stat-card">
-        <h3>🎓 Current CGPA</h3>
-        <h2 id="currentCGPA">0.00</h2>
-    </div>
+    <table>
 
-    <div class="stat-card">
-        <h3>📚 Total Credits</h3>
-        <h2 id="totalCredits">0</h2>
-    </div>
+        <thead>
 
-    <div class="stat-card">
-        <h3>🎯 Target CGPA</h3>
-        <h2>9.00</h2>
+            <tr>
+                <th>Semester</th>
+                <th>GPA</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="semesterTable">
+
+        </tbody>
+
+    </table>
+
+    <button id="calculateCGPABtn">
+
+        Calculate CGPA
+
+    </button>
+
+    <div class="result-box">
+
+        <h3>Current CGPA</h3>
+
+        <h1 id="cgpaResult">0.00</h1>
+
     </div>
 
 </section>
-    <script src="script.js"></script>
+<!-- ================= WHAT IF PREDICTOR ================= -->
 
-</body>
-</html>
+<section id="predictor" class="calculator-section">
+
+    <h2>🎯 What If CGPA Predictor</h2>
+
+    <p>
+        Predict your graduation CGPA based on future semester performance.
+    </p>
+
+    <div class="predictor-grid">
+
+        <input
+            type="number"
+            id="currentCGPAInput"
+            placeholder="Current CGPA"
+            step="0.01"
+            min="0"
+            max="10"
+        >
+
+        <input
+            type="number"
+            id="completedSemesters"
+            placeholder="Completed Semesters"
+            min="1"
+        >
+
+        <input
+            type="number"
+            id="remainingSemesters"
+            placeholder="Remaining Semesters"
+            min="1"
+        >
+
+        <input
+            type="number"
+            id="futureGPA"
+            placeholder="Expected GPA in Remaining Semesters"
+            step="0.01"
+            min="0"
+            max="10"
+        >
+
+    </div>
+
+    <button id="predictBtn">
+
+        Predict Final CGPA
+
+    </button>
+
+    <div class="result-box">
+
+        <h3>Predicted Graduation CGPA</h3>
+
+        <h1 id="predictedCGPA">
+
+            0.00
+
+        </h1>
+
+        <p id="predictionMessage"></p>
+
+    </div>
+
+</section>
+<footer class="footer">
+
+    <p>
+
+        © 2026 GradeFlow | Built with ❤️ using HTML, CSS & JavaScript
+
+    </p>
+
+</footer>
+    
