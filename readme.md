@@ -48,6 +48,8 @@ GradeFlow/
 - PDF Report Export
 - Performance Charts
 
+## Deployed Link : https://gradeflow-smart-gpa-cgpa-planner.netlify.app/
+
 ## 👩‍💻 Developer
 
 Developed by **Krutika**
