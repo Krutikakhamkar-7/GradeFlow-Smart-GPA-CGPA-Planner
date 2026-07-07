@@ -17,73 +17,63 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
     <!-- ================= NAVBAR ================= -->
 
-    <nav class="navbar">
+<nav class="navbar">
 
-        <div class="logo">
-🎓 <span>GradeFlow</span>
-</div>
+    <div class="logo">
+        🎓 <span>GradeFlow</span>
+    </div>
 
-        <ul class="nav-links">
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#gpa">GPA</a></li>
+        <li><a href="#cgpa">CGPA</a></li>
+        <li><a href="#predictor">Predictor</a></li>
+        
+    </ul>
 
-            <li><a href="#">Home</a></li>
+</nav>
 
-            <li><a href="#gpa">GPA</a></li>
+<!-- ================= HERO ================= -->
 
-            <li><a href="#cgpa">CGPA</a></li>
+<section class="hero">
 
-            <li><a href="#predictor">Predictor</a></li>
+    <div class="hero-left">
 
-        </ul>
+        <h1>Smart GPA & CGPA Planner</h1>
 
-    </nav>
+        <p>
+            Track your semester performance,
+            predict graduation CGPA,
+            and achieve your academic goals
+            with GradeFlow.
+        </p>
 
-    <!-- ================= HERO ================= -->
+        <button onclick="document.getElementById('gpa').scrollIntoView({behavior:'smooth'})">
+            Start Calculating
+        </button>
 
-<div class="hero-left">
+    </div>
 
-    <h1>
-        Smart GPA & CGPA Planner
-    </h1>
+    <div class="hero-right">
 
-    <p>
-        Track your semester performance,
-        predict graduation CGPA,
-        and achieve your academic goals
-        with GradeFlow.
-    </p>
+        <div class="hero-card">
 
-    <button onclick="document.getElementById('gpa').scrollIntoView({behavior:'smooth'})">
-        Start Calculating
-    </button>
+            <i class="fa-solid fa-chart-simple"></i>
 
-</div>
+            <h2>Academic Overview</h2>Plan smarter.
+Track better.
+Graduate stronger.
 
-        <div class="hero-right">
+            <h1 id="heroCGPA">0.00</h1>
 
-            <div class="hero-card">
-
-                <i class="fa-solid fa-chart-simple"></i>
-
-<h2>Academic Dashboard</h2>
-
-<h1 id="heroCGPA">
-
-0.00
-
-</h1>
-
-<p>
-
-Dream Big.
-Graduate Smart.
-
-</p>
-
-            </div>
+            <p>Dream Big. Graduate Smart.</p>
 
         </div>
 
-    </section>
+    </div>
+
+</section>
+
     <section class="stats">
 
     <div class="stat-card">
@@ -131,7 +121,7 @@ Graduate Smart.
 
 <section id="gpa" class="calculator-section">
 
-    <h2>Semester GPA Calculator</h2>
+    <h2>Semester GPA Calculator 📘</h2>
     <p>Add your subjects, credits and grades to calculate your GPA.</p>
 
     <div class="input-row">
@@ -222,7 +212,7 @@ Graduate Smart.
 
 <section id="cgpa" class="calculator-section">
 
-    <h2>Running CGPA Calculator</h2>
+    <h2>Running CGPA Calculator 🎓</h2>
     <p>Add semester GPAs to calculate your cumulative CGPA.</p>
 
     <div class="input-row">
@@ -345,10 +335,12 @@ Graduate Smart.
 <footer class="footer">
 
     <p>
-
         © 2026 GradeFlow | Built with ❤️ using HTML, CSS & JavaScript
-
     </p>
 
 </footer>
-    
+
+<script src="script.js"></script>
+
+</body>
+</html>
