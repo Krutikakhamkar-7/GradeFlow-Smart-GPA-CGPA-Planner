@@ -5,6 +5,7 @@ const table = document.getElementById("subjectTable");
 let subjects = [];
 
 // Add Subject
+
 addBtn.addEventListener("click", () => {
 
     const subject = document.getElementById("subject").value.trim();
@@ -31,14 +32,15 @@ addBtn.addEventListener("click", () => {
     });
 
     displaySubjects();
-saveData();
+    saveData();
     document.getElementById("subject").value = "";
     document.getElementById("credits").value = "";
     gradeSelect.value = "";
 
-});
+    });
 
 // Display Subjects
+
 function displaySubjects() {
 
     table.innerHTML = "";
@@ -65,6 +67,7 @@ function displaySubjects() {
 }
 
 // Delete Subject
+
 function deleteSubject(index) {
 
     subjects.splice(index, 1);
@@ -82,6 +85,7 @@ function deleteSubject(index) {
 }
 
 // Calculate GPA
+
 calculateBtn.addEventListener("click", () => {
 
     if (subjects.length === 0) {
@@ -107,7 +111,7 @@ calculateBtn.addEventListener("click", () => {
     saveData();
 
 });
-// ================= CGPA =================
+// ================= CGPA ================= //
 
 const semesterBtn = document.getElementById("addSemesterBtn");
 const calculateCGPABtn = document.getElementById("calculateCGPABtn");
@@ -221,7 +225,8 @@ calculateCGPABtn.addEventListener("click", () => {
     saveData();
 
 });
-// ================= WHAT IF PREDICTOR =================
+
+// ================= WHAT IF PREDICTOR ================= //
 
 const predictBtn = document.getElementById("predictBtn");
 
@@ -291,7 +296,7 @@ predictBtn.addEventListener("click", () => {
     document.getElementById("predictionMessage").innerText=message;
 
 });
-// ================= LOCAL STORAGE =================
+// ================= LOCAL STORAGE =================//
 
 // Save all data
 function saveData() {
@@ -324,4 +329,5 @@ function loadData() {
 }
 
 // Load when page opens
+
 loadData();
